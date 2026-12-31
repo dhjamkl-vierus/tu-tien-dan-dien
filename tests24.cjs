@@ -4,7 +4,7 @@ const DAO={},S={stones:0},el={},$=()=>({hidden:true}),cl=(v,a,b)=>Math.max(a,Mat
 eval(code.slice(code.indexOf('const roads24='),code.indexOf('function home21()'))+`
 for(let i of [0,1,2,0]){
  route24(i);run24();DAO.mv=1;tick24(DAO,1);assert.equal(DAO.energy,74);
- for(let p of DAO.P){DAO.x=p.x;DAO.z=p.z;tick24(DAO,1)}
+ for(let p of DAO.P){p.cleared=true;DAO.x=p.x;DAO.z=p.z;tick24(DAO,1)}
  assert.ok(DAO.done24)
 }
 assert.equal(S.stones,120);assert.equal(Object.keys(S.records24).length,3);
