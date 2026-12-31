@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Tu Tiên · Đan Điền · V2.5 · Thủ hộ Tam cảnh</title>
+<title>Tu Tiên · Đan Điền · V2.5.1 · Nhật ký Tam cảnh</title>
 <meta name="claude:search" content="Game tu tiên tiếng Việt chạy trên trình duyệt. Tụ khí idle, chiến đấu ARPG nhìn từ trên xuống, tự điều khiển hoặc tự động. Năm chủng tộc lớn dần từ 6 tuổi, bảy tính cách với dáng ngồi và lời nói riêng, linh căn, căn cơ, 9 đại cảnh giới có thiên kiếp, 119 công pháp. Tỷ thí với 30 đối thủ có mặt mũi và tính tình riêng, từ Nguyên Anh gặp được song trùng của mình. Hoang Dã sinh tồn mười khu liền nhau: săn 24 loài thú có tu vi riêng, chặt cây, đào linh thạch bốn phẩm, linh dược lớn theo năm tháng và biến dị, hang động, ngày đêm, giông sét. 74 kỳ ngộ có tranh và phần thưởng, giao du 31 nhân vật, tông môn, 24 nơi bế quan, Bí Cảnh, linh thú, luyện đan, rèn khí.">
 <meta name="theme-color" content="#060b1c">
 <link rel="icon" href="004e462228d234f1b5.webp">
@@ -4349,10 +4349,10 @@ function arUI(){const m=AR.me,N=skN(m.F),ic=[m.F.el.length>1?null:AS['r'+NT[m.F.
  ${AR.mode==='st'?'<button id="guard22" data-f="guard22" style="position:absolute;left:50%;transform:translateX(-50%);bottom:30%;z-index:9;pointer-events:auto;border:1px solid #dbbc78;border-radius:20px;background:#102924df;color:#ffe5ac;padding:9px 13px;font:bold 14px serif">Đỡ đòn</button>':''}<div id="joyz"><div id="joy"><i></i></div></div><div class="pad"><button class="atk" data-f="atk" aria-label="Đánh thường"><img src="${S.mac[0]?AS[tbIc(S.mac[0])]:AS[['i1','i4','i5','i6','i7'][m.F.ra]]}" alt=""></button><button class="swk" data-f="vk" aria-label="Đổi vũ khí" hidden><img alt=""><small></small></button>${[0,1,3,4].map(i=>(i==4&&!m.F.bt)||(i==0&&m.F.cam)?'':`<button class="sk k${i}" data-f="s" data-v="${i}" style="--c:${i==1?RA[m.F.ra].c:i==2?'255,226,150':i==3?'190,226,255':i==4?(m.F.sch?PHAI[m.F.sch].c:'150,226,200'):m.F.col}" aria-label="${N[i]}"><span>${i==0&&!ic[0]?lcIcon(m.F.lc):`<img src="${ic[i]}" alt="">`}<i></i><u></u></span><small>${i==3?'Lướt':N[i]}</small></button>`).join('')}</div>${m.eq.length?`<div class="pbr">${m.eq.map((k,j)=>`<button class="sk pk" data-f="s" data-v="${20+j}" style="--c:${PBS[k].c}" aria-label="${PBS[k].n}"><span><img src="${pbImg(k).src}" alt=""><i></i><u></u></span><small>${PBS[k].n}</small></button>`).join('')}</div>`:''}`;arTop();arBars();joyInit();vkNut();if(AR.mode=='st')hudVe();controls23()}
 function arTop(){const e=$('arl');if(e)e.textContent=AR.label}
 function textV2(el,v){if(el&&el.textContent!==String(v))el.textContent=v}
-function arBars(){const m=AR.me,w=(id,p)=>{const e=$(id);if(e)e.style.width=cl(p*100,0,100)+'%'};if(!$('hpH'))return;w('hpH',m.hp/m.max);w('shH',m.sh/m.max);textV2($('hpHt'),nf(Math.max(0,m.hp))+' / '+nf(m.max));w('mpH',m.mp/m.mmax);{const e=$('mpHt'),s=nf(m.mp)+' / '+nf(m.mmax);if(e&&e.textContent!==s)e.textContent=s}if(m.F.ra==3)w('rgH',m.form>0?m.form/(9+m.F.realm*.5):m.rage/100);$('hpH').closest('.tb3').classList.toggle('low',m.hp/m.max<.3);
+function arBars(){const m=AR.me,w=(id,p)=>{const e=$(id),value=cl(p*100,0,100).toFixed(2)+'%';if(e&&e.w251!==value){e.w251=value;e.style.width=value}};if(!$('hpH'))return;w('hpH',m.hp/m.max);w('shH',m.sh/m.max);textV2($('hpHt'),nf(Math.max(0,m.hp))+' / '+nf(m.max));w('mpH',m.mp/m.mmax);{const e=$('mpHt'),s=nf(m.mp)+' / '+nf(m.mmax);if(e&&e.textContent!==s)e.textContent=s}if(m.F.ra==3)w('rgH',m.form>0?m.form/(9+m.F.realm*.5):m.rage/100);$('hpH').closest('.tb3').classList.toggle('low',m.hp/m.max<.3);
  {const e=$('dlb');if(e){e.hidden=!canDL();e.classList.toggle('hot',m.hp/m.max<.4)}}const b=AR.E.find(e=>e.kind=='b'&&e.side),bb=$('bossb');bb.hidden=!b;if(b){const n=b.n;if($('bn').textContent!=n)$('bn').textContent=n;w('hpM',b.hp/b.max);textV2($('hpMt'),nf(Math.max(0,b.hp))+' / '+nf(b.max))}
- document.querySelectorAll('#fight .pk').forEach(e=>{const j=e.dataset.v-20,c=Math.max(0,m.pc?m.pc[j]:0),r=c<=0&&m.mp>=pbC(m);e.classList.toggle('rd',r);e.classList.toggle('nomp',c<=0&&!r);e.querySelector('i').style.height=Math.min(100,c/pbT(m,m.eq[j])*100)+'%';textV2(e.querySelector('u'),c>0?Math.ceil(c):'')});
- document.querySelectorAll('#fight .sk:not(.pk)').forEach(e=>{const i=+e.dataset.v,c=Math.max(0,m.cd[i]),rg=i==1&&m.F.ra==3,ok1=c<=0&&(rg?m.rage>=100||m.form>0:m.mp>=skCost(m,i));e.classList.toggle('rd',ok1);e.classList.toggle('nomp',c<=0&&!ok1);e.querySelector('i').style.height=rg&&!m.form?100-m.rage+'%':Math.min(100,c/(skT(m,i)*(1-m.F.cdr))*100)+'%';textV2(e.querySelector('u'),c>0?Math.ceil(c):'')})}
+ (m.items251??=document.querySelectorAll('#fight .pk')).forEach(e=>{const j=e.dataset.v-20,c=Math.max(0,m.pc?m.pc[j]:0),r=c<=0&&m.mp>=pbC(m);e.classList.toggle('rd',r);e.classList.toggle('nomp',c<=0&&!r);e.querySelector('i').style.height=Math.min(100,c/pbT(m,m.eq[j])*100)+'%';textV2(e.querySelector('u'),c>0?Math.ceil(c):'')});
+ (m.skills251??=document.querySelectorAll('#fight .sk:not(.pk)')).forEach(e=>{const i=+e.dataset.v,c=Math.max(0,m.cd[i]),rg=i==1&&m.F.ra==3,ok1=c<=0&&(rg?m.rage>=100||m.form>0:m.mp>=skCost(m,i));e.classList.toggle('rd',ok1);e.classList.toggle('nomp',c<=0&&!ok1);e.querySelector('i').style.height=rg&&!m.form?100-m.rage+'%':Math.min(100,c/(skT(m,i)*(1-m.F.cdr))*100)+'%';textV2(e.querySelector('u'),c>0?Math.ceil(c):'')})}
 function joyInit(){const z=$('joyz'),j=$('joy'),k=j.firstElementChild,J=AR.joy;const set=(x,y)=>{const r=52,d=Math.hypot(x,y),m=Math.min(1,r/Math.max(1,d));k.style.transform=`translate(${x*m}px,${y*m}px)`;const p=Math.min(1,d/r);J.x=d>6?x/d*p:0;J.y=d>6?y/d*p:0};
  const off=()=>{J.id=null;J.x=J.y=0;k.style.transform='';j.style.cssText=''};
  AR.releaseJoyV2=off;
@@ -6535,8 +6535,8 @@ function daoVat(p,t){const x=p.x-DAO.cam;if(x<-260||x>W+260)return;const s=daoTL
  if(ga||p.t!='d'&&p.t!='qn')chu(p.n,cl(x,70,W-70),y+22,15,'#fff3d0',.95)}
 /* chạm: đi tới đó, giữ và kéo để đi liên tục */
 cv.addEventListener('pointerdown',e=>{if(MODE!='dao'||!DAO.on||DAO.bz||!$('ask').hidden)return;const D=DAO,x=e.clientX,y=e.clientY;let b=null,bd=1e9;for(const p of D.P){if(p.x_)continue;const X=arX(p.x,zw(p.z)),Y=arY(zw(p.z)),h=p.h*AR.u*arS(zw(p.z)),d=Math.abs(x-X)<Math.max(44,h*.45)&&y>Y-h-40&&y<Y+34?Math.hypot(x-X,y-Y+h*.4):1e9;if(d<bd){bd=d;b=p}}
- if(b){D.go=b;D.tx=cl(b.x+(D.x<b.x?-1:1)*Math.min(100,b.h*.3+40),NHX[0],NHX[1]);D.tz=cl(b.z+.05,0,1);D.dn=0;beep(520,.08,'triangle',.03)}else{D.dn=1;D.px=x;D.py=y}});
-cv.addEventListener('pointermove',e=>{if(MODE=='dao'&&DAO.dn){DAO.px=e.clientX;DAO.py=e.clientY}});['pointerup','pointercancel'].forEach(n=>addEventListener(n,()=>{DAO.dn=0}));
+ if(b){D.go=b;D.tx=cl(b.x+(D.x<b.x?-1:1)*Math.min(100,b.h*.3+40),NHX[0],NHX[1]);D.tz=cl(b.z+.05,0,1);D.dn=0;beep(520,.08,'triangle',.03)}else if(!D.dn){D.pointer251=e.pointerId;D.dn=1;D.px=x;D.py=y;D.go=null;let q=arO(x,y);D.tx=cl(q[0],...NHX);D.tz=wz(q[1]);try{cv.setPointerCapture(e.pointerId)}catch{}}});
+cv.addEventListener('pointermove',e=>{if(MODE=='dao'&&DAO.dn&&DAO.pointer251===e.pointerId){DAO.px=e.clientX;DAO.py=e.clientY}});['pointerup','pointercancel'].forEach(n=>addEventListener(n,e=>{if(DAO.pointer251!==e.pointerId)return;DAO.dn=0;DAO.pointer251=null;if(n==='pointercancel'){DAO.tx=DAO.x;DAO.tz=DAO.z}}));
 addEventListener('keydown',e=>{if(MODE!='dao'||!DAO.on)return;if(KEYM[e.code]&&!room21.open&&$('ask').hidden){e.preventDefault();held23.add(e.code);DAO.ngo=0;walk23(DAO)}else if(e.code=='Space'||e.code=='Enter'){const p=DAO.P.filter(p=>!p.x_).sort((a,b)=>Math.abs(a.x-DAO.x)-Math.abs(b.x-DAO.x))[0];if(p&&Math.abs(p.x-DAO.x)<130){e.preventDefault();daoToi(p)}}else if(e.code=='Escape'&&$('ask').hidden)daoDong()});
 
 /* ---- CHẠM TRÁN QUÁI NHỎ ---- đánh, bỏ chạy hay dỗ dành. Tỉ lệ hiện ra trước khi chọn */
@@ -7915,7 +7915,7 @@ let last=performance.now(),raw=last;
 /* đo nhịp vẽ thật: ở chế độ Tự động, máy không theo kịp thì hạ một nấc đồ họa. Màn hình 120 Hz trở lên chỉ vẽ cách khung, mở bảng thì vẽ nửa nhịp vì nền đã bị che */
 const GOV={n:0,s:0,bad:0,wait:0};
 function gov(d){if(!G.aq||d>250||document.hidden)return;if(GOV.wait>0){GOV.wait-=d;return}GOV.s+=d;if(++GOV.n<90)return;const a=GOV.s/GOV.n;GOV.n=GOV.s=0;if(a>25)GOV.bad++;else GOV.bad=Math.max(0,GOV.bad-1);if((GOV.bad>=2||a>40)&&G.av>0){G.av=a>40?0:G.av-1;GOV.bad=0;GOV.wait=4000;rs();store()}}
-function loop(now){requestAnimationFrame(loop);if(document.getElementById("courtyard21")?.open){last=raw=now;return}const g=now-raw;raw=now;gov(g);const e=now-last,half=cur&&W<860&&MODE=='play'||MODE!='fight'&&!$('ask').hidden;if(e<(half?30:10.5))return;const dt=Math.min(.05,e/1000);last=now;const t=now/1000;update(dt,t);draw(t,dt)}
+function loop(now){requestAnimationFrame(loop);if(document.getElementById("courtyard21")?.open){last=raw=now;return}const g=now-raw;raw=now;gov(g);const e=now-last,half=cur&&W<860&&MODE=='play'||MODE!='fight'&&!$('ask').hidden;if(e<(half?30:10.5))return;if(!document.hidden&&e<1000&&((MODE==='dao'&&DAO.trail&&!DAO.done24)||(MODE==='fight'&&AR.o?.gate25&&AR.on&&!AR.pause))){DAO.frames251++;if(e>50)DAO.slow251++}const dt=Math.min(.05,e/1000);last=now;const t=now/1000;update(dt,t);draw(t,dt)}
 GOV.wait=5000;boot();rs();scTitle();
 setInterval(ui,120);setInterval(()=>{if(slot>=0&&LUU.own&&!document.hidden){S.pl+=4;save()}},4000);setInterval(()=>{if(cur)ticks()},500);
 cusLoad();img('lq');{const n=$('nap'),f=()=>{if(!n.isConnected)return;n.classList.add('di');setTimeout(()=>n.remove(),700)},t0=performance.now(),w=()=>{if(CG.a&&CG.a.rd||performance.now()-t0>2800)f();else setTimeout(w,50)};w()}
@@ -8162,7 +8162,7 @@ function route24(i){
  if(DAO.on)daoDong();
  DAO.trail=roads24[i];daoMo();
  if(!DAO.on){DAO.trail=null;return}
- const d=DAO;d.x=d.tx=240;d.z=d.tz=.5;d.go=null;d.dn=0;d.elapsed=0;d.stage24=0;d.energy=100;d.fast=false;d.nk=null;
+ const d=DAO;d.x=d.tx=240;d.z=d.tz=.5;d.go=null;d.dn=0;d.elapsed=0;d.battles251=[];d.auto251=false;d.frames251=0;d.slow251=0;d.stage24=0;d.hud251=0;d.energy=100;d.fast=false;d.nk=null;
  d.P=d.trail[3].map(([x,z],j)=>({x,z:wz(z),t:'seal',n:j===1?'Quái giữ ấn':j===d.trail[3].length-1?'Thủ lĩnh':'Ấn '+(j+1),im:d.trail[2],h:88,j}));
  NHA.cx=d.x;NHA.cz=zw(d.z);daoUi()
 }
@@ -8173,16 +8173,16 @@ function run24(){
 addEventListener('keydown',e=>{if(MODE==='dao'&&e.key==='Shift'&&!e.repeat&&$('ask').hidden)run24()});
 function gate25(d,p){
  const road=d.trail,i=roads24.indexOf(road),boss=p.j===d.P.length-1,k=[1,5,6][i],area=[1,7,6][i],level=Math.max(0,idx()-2+i);
- const count=boss?1:i+1,group=Array.from({length:count},()=>mob(k,level,boss?'b':'m',{hp:[.56,.36,.28][i],atk:[.74,.54,.49][i]}));
+ const count=boss?1:i+1,group=Array.from({length:count},()=>mob(k,level,boss?'b':'m',{hp:[.56,.36,.28][i]*(boss?(S.realm===0&&i===0?.64:i===2?.85:.94):1),atk:[.74,.54,.49][i]*(S.realm===0&&i===0?.62:i===2?.85:.93)}));
  const name=boss?YT[k].b:YT[k].n;
  d.on=0;d.trail=null;d.fast=false;d.dn=0;d.mv=0;d.go=null;d.tx=d.x;d.tz=d.z;held23.clear();$('dao').hidden=true;
  const o={gate25:true,fin(win){
  if(AR.o!==o)return;
- const seconds=AR.t;quitFight();
+ const seconds=AR.t;d.auto251=!!S.au;quitFight();
  if(!win){ask('<h3>Thử thách gián đoạn</h3><p>Hồi phục rồi trở lại Tam cảnh từ gian chính.</p><button data-a="no">Về nhà</button>');return}
- d.trail=road;d.elapsed+=seconds;p.cleared=true;daoMoLai();tick24(d,0)
+ d.trail=road;d.elapsed+=seconds;d.battles251.push(seconds);p.cleared=true;daoMoLai();tick24(d,0)
  }};
- arena({mode:'nhom',loc:area,mp:LMP[area],label:road[0]+' · '+name,o});wave(group)
+ arena({mode:'nhom',loc:area,mp:LMP[area],label:road[0]+' · '+name,o});if(d.auto251){S.au=true;document.querySelector('#fight [data-f=au]')?.classList.add('on')}wave(group)
 }
 function tick24(d,dt){
  if(!d.trail||!$('ask').hidden||d.done24)return;
@@ -8196,12 +8196,13 @@ function tick24(d,dt){
  if(!p.cleared&&(p.j===1||p.j===d.P.length-1)){gate25(d,p);return}
  p.x_=1;d.stage24++;beep(520+60*d.stage24,.14,'triangle',.03);
  if(d.stage24===d.P.length){
- d.done24=true;const key=d.trail[1],best=S.records24??={},time=Math.round(d.elapsed*10)/10;
- const fresh=!best[key];best[key]=Math.min(best[key]||Infinity,time);
+ d.done24=true;const key=d.trail[1],best=S.race251??={},time=Math.round(d.elapsed*10)/10;
+ const fresh=!best[key]&&!S.records24?.[key];const history=S.splits251??={};history[key]={time,frames:d.frames251,slow:d.slow251,quai:+(d.battles251[0]||0).toFixed(1),boss:+(d.battles251[1]||0).toFixed(1)};best[key]=Math.min(best[key]||Infinity,time);
  if(fresh)S.stones+=40;
  save(true);$('goal24').textContent='Hoàn tất '+time+'s · Kỷ lục '+best[key]+'s'+(fresh?' · +40 linh thạch':'');return
  }}
  const next=d.P[d.stage24],angle=Math.round(Math.atan2((next.z-d.z)*DZ,next.x-d.x)*4/Math.PI);
+ if(d.hud251&&d.hud251>d.elapsed&&$('goal24').textContent)return;d.hud251=d.elapsed+.09;
  textV2($('goal24'),['→','↘','↓','↙','←','↖','↑','↗'][(angle+8)%8]+'  Ấn '+(d.stage24+1)+'/'+d.P.length+' · '+d.elapsed.toFixed(1)+'s');
  textV2($('run24'),(d.fast?'Chạy':'Đi bộ')+' · '+Math.floor(d.energy))
 }
@@ -8216,7 +8217,8 @@ function page21(page,msg=''){
  const f=S.story.f,n=Date.now(),stage=f.xom21|0,berry=S.inv.dau|0,herb=S.inv.thao|0;
  let title='Bếp lửa còn hồng',body=XT[S.xt]?.d||'Gió núi đưa mùi khói bếp vào nhà.',buttons=[];
  const add=(a,t,dis=false)=>buttons.push('<button data-home="'+a+'" '+(dis?'disabled':'')+'>'+t+'</button>');
- if(page==='roads'){title='Tam cảnh · Truy tìm linh ấn';body='Đi qua các ấn theo thứ tự. Giữ hướng bằng WASD hoặc kéo trên mặt đất. Bấm Shift hoặc chạm nút tốc độ để chạy. Ấn thứ hai có quái canh giữ. Hạ thủ lĩnh ở ấn cuối để về đích. Nhận 40 linh thạch lần đầu mỗi cảnh.';roads24.forEach(([n,k],i)=>add('road'+i,n+(S.records24?.[k]?' · '+S.records24[k]+'s':'')))}
+ if(page==='stats251'){title='Nhật ký Tam cảnh';body=roads24.map(([name,key])=>{const r=S.splits251?.[key],best=S.race251?.[key],old=S.records24?.[key];return '<b>'+name+'</b> · '+(best?'Kỷ lục '+Number(best)+'s':'Chưa hoàn thành')+(r?'<br>Lần gần nhất '+Number(r.time)+'s · Di chuyển '+Math.max(0,r.time-r.quai-r.boss).toFixed(1)+'s<br>Quái '+Number(r.quai)+'s · Boss '+Number(r.boss)+'s'+(r.frames?'<br><small>Khung hình trên 50 ms · '+Number(r.slow)+'/'+Number(r.frames)+'</small>':''):'')+(old?'<br><small>Trước V2.5.1 · '+Number(old)+'s</small>':'')}).join('<br><br>')+'<br><br>Thời gian tính theo đồng hồ game. Thành tích cũ vẫn được giữ và không cấp lại thưởng.';add('roads','Chọn đường chạy')}
+ else if(page==='roads'){title='Tam cảnh · Truy tìm linh ấn';body='Đi qua các ấn theo thứ tự. Giữ hướng bằng WASD hoặc kéo trên mặt đất. Bấm Shift hoặc chạm nút tốc độ để chạy. Ấn thứ hai có quái canh giữ. Hạ thủ lĩnh ở ấn cuối để về đích. Nhận 40 linh thạch lần đầu mỗi cảnh.';roads24.forEach(([n,k],i)=>add('road'+i,n+(S.race251?.[k]?' · '+S.race251[k]+'s':'')));add('stats251','Nhật ký thành tích')}
  else if(page==='keys22'){title='Điều khiển · PC & PE';body='<b>Sân nhà</b><br>WASD hoặc phím mũi tên để đi, Enter hoặc Space để tương tác gần. Trên điện thoại, chạm đích đến.<br><b>Trong trận · PC</b><br>WASD hoặc phím mũi tên để đi. Giữ J hoặc Space để đánh. 1 / 2 / 3 dùng chiêu đã mở, 4–8 dùng pháp bảo, Q đổi vũ khí. T đổi mục tiêu trong tầm. X để bỏ khóa hoặc hủy ngắm. Bấm Bố trí để chỉnh nút. Giữ hướng và bấm K hoặc Shift trái để lướt.<br><b>Trong trận · PE</b><br>Kéo cần trái, giữ nút đánh bên phải. Kéo chiêu về hướng địch rồi thả để chọn mục tiêu. Kéo về tâm nút rồi thả để hủy. Đổi chiêu trong 3 giây trên cùng mục tiêu để tăng sát thương tối đa 30%. Chạm biểu tượng chiêu, Lướt hoặc pháp bảo khi hết hồi chiêu.<br><b>Hoang Dã</b><br>Nhấn F hoặc chạm Đỡ đòn ngay trước khi trúng đòn. Phản công trong 3 giây.'}
  else if(page==='town22'){title=['Bình minh','Giữa trưa','Chiều tà','Đêm khuya'][life22().tick%4]+' · Sổ làng';body=town22(add)}
  else if(page==='history22'){title='Ân oán giang hồ';body='Từ 20 thiện cảm, bạn có thể nhận quà khi có hàng. Mỗi người tích tối đa hai món. Từ −30, người trưởng thành có thể bị truy sát.<br>Phù tự dùng một lần ở đòn trực tiếp kế tiếp tại Hoang Dã. Trà hồi 20% khí huyết.<br>Đỡ đòn trong 1,2 giây giảm 75% sát thương một đòn. Đánh trả trong 3 giây gây thêm 80% sát thương. Hồi chiêu 7 giây.<br><br>'+life22().hist.join('<br>');add('town22','Sổ làng')}
