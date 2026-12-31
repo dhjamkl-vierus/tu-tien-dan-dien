@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Tu Tiên · Đan Điền · V2.4 · Tam cảnh</title>
+<title>Tu Tiên · Đan Điền · V2.5 · Thủ hộ Tam cảnh</title>
 <meta name="claude:search" content="Game tu tiên tiếng Việt chạy trên trình duyệt. Tụ khí idle, chiến đấu ARPG nhìn từ trên xuống, tự điều khiển hoặc tự động. Năm chủng tộc lớn dần từ 6 tuổi, bảy tính cách với dáng ngồi và lời nói riêng, linh căn, căn cơ, 9 đại cảnh giới có thiên kiếp, 119 công pháp. Tỷ thí với 30 đối thủ có mặt mũi và tính tình riêng, từ Nguyên Anh gặp được song trùng của mình. Hoang Dã sinh tồn mười khu liền nhau: săn 24 loài thú có tu vi riêng, chặt cây, đào linh thạch bốn phẩm, linh dược lớn theo năm tháng và biến dị, hang động, ngày đêm, giông sét. 74 kỳ ngộ có tranh và phần thưởng, giao du 31 nhân vật, tông môn, 24 nơi bế quan, Bí Cảnh, linh thú, luyện đan, rèn khí.">
 <meta name="theme-color" content="#060b1c">
 <link rel="icon" href="004e462228d234f1b5.webp">
@@ -4174,7 +4174,7 @@ const skN=F=>[F.lc?skLc(F.lc):'',RA[F.ra].k.n,'Pháp Bảo','Lướt',F.bt?BT[F.
 const skCost=(A,i)=>i==1&&A.F.ra==3||A.free>0?0:(i==4?BT[A.F.bt].c:SKC[i][0])*(A.F.cost||1);
 const canSk=(A,i)=>i==2||i>=20?pbReady(A,i==2?-1:i-20)>=0:A.hp>0&&A.stun<=0&&A.cd[i]<=0&&(i!=4||A.F.bt)&&(i!=0||!A.F.cam)&&(A.mp>=skCost(A,i)||(HSP(A,'thoiluc')&&A.hp>A.max*.15))&&(i!=1||A.F.ra!=3||A.rage>=100&&!A.form);
 function cast(A,i,dx,dz){if(!AR.on||AR.pause||!canSk(A,i))return false;if(A===AR.me&&i!==3&&!pick23(A,i))return false;if(i==2||i>=20)return pbCast(A,pbReady(A,i==2?-1:i-20));const F=A.F,B=A===AR.me?pick23(A,i):near(A),c=F.col,cdr=1-Math.min(.6,F.cdr);if(HSP(A,'thoiluc')&&i<3)A.hp-=Math.round(A.max*.03);else A.mp-=skCost(A,i);A.cd[i]=skT(A,i)*(i==3?1-(F.dh||0):cdr);if(i==1&&A==AR.me&&S.nt&&AR.o&&AR.o.sect)loBL(4);
- if(i==3){let x=dx||0,z=dz||0;if(!x&&!z){x=Math.cos(A.d);z=Math.sin(A.d)}const m=Math.hypot(x,z)||1;if(HSP(A,'tananh')){const x0=A.x,z0=A.z;later(.35,()=>{ring(x0,z0,150,c);area(A,x0,z0,145,.8,{sk:1,c})})}if(F.lc&&F.lc[0]=='khong'){ring(A.x,A.z,90,NT.khong.c);A.x=inX(A.x+x/m*300);A.z=inZ(A.z+z/m*300);ring(A.x,A.z,110,NT.khong.c);A.inv=Math.max(A.inv,.5);beep(900,.15,'sine',.04);return true}A.dash={x:x/m,z:z/m,t:.24};A.inv=Math.max(A.inv,.34);aim(A,A.x+x*99,A.z+z*99);beep(700,.12,'sine',.03);return true}
+ if(i==3){let x=dx||0,z=dz||0;if(!x&&!z){x=Math.cos(A.d);z=Math.sin(A.d)}const m=Math.hypot(x,z)||1;if(HSP(A,'tananh')){const x0=A.x,z0=A.z;later(.35,()=>{ring(x0,z0,150,c);area(A,x0,z0,145,.8,{sk:1,c})})}if(F.lc&&F.lc[0]=='khong'){ring(A.x,A.z,90,NT.khong.c);A.x=inX(A.x+x/m*300);A.z=inZ(A.z+z/m*300);ring(A.x,A.z,110,NT.khong.c);A.inv=Math.max(A.inv,.5);beep(900,.15,'sine',.04);return true}A.dash={x:x/m,z:z/m,t:.24,ease25:true};A.inv=Math.max(A.inv,.34);aim(A,A.x+x*99,A.z+z*99);beep(700,.12,'sine',.03);return true}
  if(!B){A.cd[i]=.4;A.mp+=skCost(A,i);return false}aim(A,B.x,B.z);A.A=1;dongChieu(A);const K=F.skill*(A==AR.me?(1+bfn('skill'))*chain23(A,B,i):1);if(i==4){if(A==AR.me||AR.mode!='san')skBig(BT[F.bt].n,F.sch?PHAI[F.sch].c:c);biThuat(A,B,K);return true}
  if(A==AR.me||AR.mode!='san')skBig(skN(F)[i],i==1?RA[F.ra].c:c);
  if(i==0&&/Kiếm/.test(skN(F)[0]||'')&&vanKiem(A,B,K,F)){}else if(i==0){const big=F.ph==4,n=big?12:8,R1=(big?250:175)*(HSP(A,'rong')?1.4:1),cs=F.el.map(k=>NT[k].c);const x0=B.x,z0=B.z;F.el.forEach((q,j)=>later(.18+j*.16,()=>vHe(q,x0+(j?rnd(-70,70):0),z0+(j?rnd(-50,50):4),R1*(F.el.length>1?.95:1.25),{len:.95,s0:.45,s1:1.15})));for(let j=0;j<n;j++)later(j*.06,()=>{const a=Math.random()*6.28,r=Math.sqrt(Math.random())*R1*.8,x=x0+Math.cos(a)*r,z=z0+Math.sin(a)*r;AR.pj.push({A,tx:x,tz:z,x:x-A.f*rnd(120,260),z,y:560,v:980,c:cs[j%cs.length],s:big?1.7:1.2,t:0,h:[],fall:1,end:()=>{ring(x,z,big?120:90,cs[j%cs.length]);area(A,x,z,big?125:95,3.4*K/n,{sk:1,c:cs[j%cs.length]})}})});if(A==AR.me){thunder(big?.25:.12);if(!calm())shake=big?.6:.3}}
@@ -4203,7 +4203,7 @@ let skBig=(n,c)=>{const e=$('skname');if(!e)return;e.textContent=n;e.style.color
 /* vùng cảnh báo rồi mới trúng đòn */
 const tele=(x,z,r,len,c,fn,o={})=>AR.tl.push(Object.assign({x,z,r,len,t:0,c,fn},o));
 /* di chuyển */
-function move(e,dx,dz,dt,k=1){const m=Math.hypot(dx,dz);if(m<.05){e.vx*=.8;e.vz*=.8;return}const v=e.F.mv*k*(e.slow>0?.62:1)*(e==AR.me?1+bfn('spd'):1)*(e.side==1&&bfn('time')?.7:1)*(e.form>0?1.2:1)/Math.max(1,m);e.vx=dx*v;e.vz=dz*v;e.x+=e.vx*dt;e.z+=e.vz*dt;e.wk+=dt*Math.hypot(e.vx,e.vz)*.035}
+function move(e,dx,dz,dt,k=1){const m=Math.hypot(dx,dz);if(m<.05){e.vx*=.8;e.vz*=.8;return}const v=e.F.mv*k*(e.slow>0?.62:1)*(e==AR.me?1+bfn('spd'):1)*(e.side==1&&bfn('time')?.7:1)*(e.form>0?1.2:1)/Math.max(1,m);if(e===AR.me){let blend=1-Math.exp(-dt*19);e.vx+=(dx*v-e.vx)*blend;e.vz+=(dz*v-e.vz)*blend}else{e.vx=dx*v;e.vz=dz*v}e.x+=e.vx*dt;e.z+=e.vz*dt;e.wk+=dt*Math.hypot(e.vx,e.vz)*.035}
 const clampE=e=>{if(AR.B){canVat(e,e.px_,e.pz_);return}e.x=inX(e.x);e.z=inZ(e.z)};
 /* trí tuệ của người: dùng cho chế độ tự động, Tâm Ma và đối thủ luận đạo */
 function brain(A,dt){const B=near(A)||(A===AR.me?foes(A).filter(b=>!AR.B||dist(A,b)<600).sort((a,b)=>dist(A,a)-dist(A,b))[0]:null);if(!B||A.stun>0)return;A.tac-=dt;
@@ -4283,7 +4283,7 @@ function fightUpd(dt0,t){const m=AR.me;if(!m)return;arFit();if(AR.pause)return;f
   if(e.burn>0){e.burn-=dt;e.bt=(e.bt||0)+dt;if(e.bt>.5){e.bt=0;const A=e.side?m:AR.E.find(x=>x.side&&x.hum);const d=Math.max(1,Math.round(Math.min(e.max*(e.kind=='b'?.0035:.02),(A?A.F.atk:1)*.55)));e.hp-=d;num(e,nf(d),'255,160,80',15);if(e.hp<=0)kill(A||m,e)}}
   if(e.hs>0){e.hs-=dt;e.hit=Math.min(1,e.hit+dt*5)}else if(e.an&&(e.an.t+=dt)>=e.an.d)e.an=null;if(e.swT>0)e.swT-=dt;if(e.hum){for(let i=0;i<5;i++)e.cd[i]-=dt;if(e.pc)for(let i=0;i<e.pc.length;i++)e.pc[i]-=dt;passive(e,dt);e.mp=Math.min(e.mmax,e.mp+e.mmax*e.F.mpr*(e==m&&bfn('mpr')?2:1)*dt);if(e.F.regen)e.hp=Math.min(e.max,e.hp+e.max*e.F.regen*dt);if(e.form>0){e.form-=dt;if(e.form<=0)e.form=0}
    e.gs=(e.gs||1)+((e.form>0?1.55:e.big>0?1.5:1)-(e.gs||1))*Math.min(1,dt*6);
-   if(e.dash){const d=e.dash,v=d.v||900;e.x+=d.x*v*dt;e.z+=d.z*v*dt;d.t-=dt;if(luck(.6))AR.fx.push({k:'g',spr:e.spr,x:e.x,z:e.z,f:e.lf?-e.f:e.f,h:e.h*(e.gs||1),t:0,len:.28});if(d.t<=0)e.dash=null}
+   if(e.dash){const d=e.dash,v=d.v||900,s25=q=>q*q*(3-2*q),step25=d.ease25?216*(s25(d.t/.24)-s25(Math.max(0,d.t-dt)/.24)):v*dt;e.x+=d.x*step25;e.z+=d.z*step25;d.t-=dt;if(luck(.6))AR.fx.push({k:'g',spr:e.spr,x:e.x,z:e.z,f:e.lf?-e.f:e.f,h:e.h*(e.gs||1),t:0,len:.28});if(d.t<=0)e.dash=null}
    else if(e==m){let x=AR.joy.x,z=AR.joy.y;const K=AR.key;if(K.l||K.r||K.u||K.d){x=(K.r?1:0)-(K.l?1:0);z=(K.d?1:0)-(K.u?1:0)}
      const man=Math.hypot(x,z)>.12;if(m.stun<=0){if(man){move(m,x,z,dt,AR.B?nenK(m):1);aim(m,m.x+x*99,m.z+z*99);if(AR.atk&&m.at<=0){const b=near(m);if(b&&dist(m,b)<reach(m))basic(m,b)}}
       else if(AR.B&&(HD.viec||HD.thien)&&!AR.atk){}else if(S.au)AR.B?tuDa(m,dt):brain(m,dt);else if(AR.atk){let b=near(m);if(AR.B&&(!b||dist(b,m)>540)){b=null;if(HD.gan&&laLam(HD.gan.k))lamViec()}if(b){HD.viec=null;const d=dist(m,b);if(d>reach(m)*.86)move(m,(b.x-m.x)/d,(b.z-m.z)/d,dt);else if(m.at<=0)basic(m,b)}}else{m.vx*=.7;m.vz*=.7}}}
@@ -4340,7 +4340,7 @@ function arEnd(win){if(!AR.on)return;AR.on=0;if(AR.riv&&(AR.mode=='dau'||AR.mode
  else if(mo=='kiep')F(()=>{$('fight').hidden=true;mode('play');BOY.h=0;fin(win,true);if(!win)setTimeout(()=>{if(MODE=='play'&&$('ask').hidden)ask(`<h3>Độ kiếp thất bại</h3><p>Tâm Ma lần này có độ khó ×${x2(kho())}. ${S.pt?`Bạn còn ${S.pt} điểm tiềm năng chưa dùng. `:''}Mang theo Phá Cảnh Đan để Tâm Ma yếu đi, Thiên Kiếp Phù để giảm nửa sát thương lôi, và tự tay né vùng sáng dưới chân.</p><button data-a="no" class="gold">Bế quan chờ lần sau</button>`,AS.bg8)},900)})}
 function runOver(dead){const r=AR.run;AR.on=0;AR.pause=0;save();ask(`<h3>${dead?'Gục ngã ở tầng '+r.f:'Rời tháp ở tầng '+r.f}</h3><p>Kỷ lục của bạn: tầng ${S.bc}. Cứ 5 tầng kỷ lục mới được 1 điểm tiềm năng.</p><div class="lt">${cell('thach',r.st,'linh thạch')}${cell('thao',r.th,'Linh Thảo')}${cell('i19',r.mp,'mảnh pháp bảo')}${cell('nav0',r.pt||0,'điểm tiềm năng')}${AR.got.mh?cell('i37',AR.got.mh,'Ma Hồn'):''}${r.tb.slice().sort((a,b)=>b.q-a.q).slice(0,4).map(tbCard).join('')}</div><button class="gold" data-a="run">Vào lại từ tầng 1</button><button data-a="ftx">Về động phủ</button>`,AS['bg'+AR.loc])}
 const advice=q=>{const p=fight().power;return S.pt>0?`Bạn còn ${S.pt} điểm tiềm năng chưa dùng.`:S.eq.length<3&&Object.keys(S.pb).length>S.eq.length?'Bạn còn pháp bảo chưa mang theo.':p<q?`Chiến lực ${nf(p)}, nên có ${nf(q)}. Hãy đột phá thêm hoặc kiếm trang bị trong Bí Cảnh.`:S.au?'Thử tắt Tự động và tự né vùng đỏ xem sao.':'Né vùng đỏ dưới chân, giữ khoảng cách rồi phản đòn.'};
-function quitFight(){if(AR.me&&AR.me.max){S.mut=Date.now();S.mau=cl(AR.me.hp/AR.me.max*100,12,100);if(AR.me.hp<=0&&AR.mode!='pvp'&&AR.mode!='dau'&&luck(.4)){const t=bithuong(1+(luck(.35)?1:0));tin({i:'dt22',t:'Bị thương: '+t,s:'Vào Nhân vật, mục Thân thể để chữa. Đang đau thì tu luyện chậm lại.'})}}if(AR.mode=='st'){roiDa();return}const mo=AR.mode,o=AR.o||{};AR.o=null;AR.on=0;AR.pause=0;$('fight').hidden=true;closeAsk();mode('play');BOY.h=0;save();refresh();ui();if(mo=='nhom'||mo=='dau'){if(o.sect)openM('tm','tm');else if(o.back)openM(...o.back)}else openM('ll',{san:'mp',bi:'bc',bc:'bc',pvp:'pv',kiep:'mp'}[mo]||'mp')}
+function quitFight(){if(AR.me&&AR.me.max){S.mut=Date.now();S.mau=cl(AR.me.hp/AR.me.max*100,12,100);if(AR.me.hp<=0&&AR.mode!='pvp'&&AR.mode!='dau'&&luck(.4)){const t=bithuong(1+(luck(.35)?1:0));tin({i:'dt22',t:'Bị thương: '+t,s:'Vào Nhân vật, mục Thân thể để chữa. Đang đau thì tu luyện chậm lại.'})}}if(AR.mode=='st'){roiDa();return}const mo=AR.mode,o=AR.o||{};AR.o=null;AR.on=0;AR.pause=0;$('fight').hidden=true;closeAsk();mode('play');BOY.h=0;save();refresh();ui();if(o.gate25){DAO.nk=null}if(mo=='nhom'||mo=='dau'){if(o.sect)openM('tm','tm');else if(o.back)openM(...o.back)}else openM('ll',{san:'mp',bi:'bc',bc:'bc',pvp:'pv',kiep:'mp'}[mo]||'mp')}
 
 /* giao diện chiến đấu */
 function arUI(){const m=AR.me,N=skN(m.F),ic=[m.F.el.length>1?null:AS['r'+NT[m.F.el[0]].r],[AS.r0,AS.r13,AS.nav5,AS.r14,AS.r1][m.F.ra],m.eq.length?pbImg(m.eq[0]).src:null,AS.r6,m.F.sch&&m.F.sch!='toc'?AS[PHAI[m.F.sch].i]:AS.j36],th=m.F.ra==3;
@@ -7328,10 +7328,10 @@ let C9SAI=.6;const KVS={Wk:1.05,Wv:1.22,Wn:.88,Wt:.50};
 /* một vòng bước dài bằng này lần cỡ người lớn, đo trên khung vẽ; trẻ nhỏ chân ngắn thì bước ngắn */
 const KVSB={d:.60,c:.62,t:.72,h:.80,l:.76},kvSai=(b,w)=>b=='h00'?KVS[w]:KVSB[b[0]];
 /* ---- DẠO QUANH: gần thì đi bộ đúng kiểu của mình, xa quá mới chạy; bước chân ăn với quãng đường nên không trượt; tính nào hay dừng thì thỉnh thoảng đứng lại ngó nghiêng ---- */
-{const cu=daoUpd;daoUpd=(dt,t)=>{const D=DAO,x0=D.x,z0=D.z,w0=D.wk;if(!D.on)return cu(dt,t);walk23(D);tick24(D,dt);const b=chB(fKey(S)),T=c9T(b||'h00',{nha:1});if(b&&KD[b]&&!XG.hong){const w=T.di&&KD[b].includes(T.di+'0')?T.di:'Wk';for(const n of KD[b])if((n.startsWith(w)||n=='N'+w[1])&&C9R[b+'k'+n]===undefined){if(imgR0(b+'k'+n))c9Lay(b+'k'+n);else c9Tai(b+'k'+n);break}}const d=Math.hypot(D.tx-D.x,(D.tz-D.z)*DZ);
+{const cu=daoUpd;daoUpd=(dt,t)=>{const D=DAO,x0=D.x,z0=D.z,w0=D.wk;if(!D.on)return cu(dt,t);walk23(D);tick24(D,dt);if(!D.on)return;const b=chB(fKey(S)),T=c9T(b||'h00',{nha:1});if(b&&KD[b]&&!XG.hong){const w=T.di&&KD[b].includes(T.di+'0')?T.di:'Wk';for(const n of KD[b])if((n.startsWith(w)||n=='N'+w[1])&&C9R[b+'k'+n]===undefined){if(imgR0(b+'k'+n))c9Lay(b+'k'+n);else c9Tai(b+'k'+n);break}}const d=Math.hypot(D.tx-D.x,(D.tz-D.z)*DZ);
  if(!D.trail&&D.mv&&!D.dn&&!D.go){D.nd=(D.nd==null?rnd(1.5,5):D.nd)-dt;if(D.nd<0){D.nd=rnd(3,9);if(T.dung&&luck(T.dung*.55)&&d>90)D.ngo=rnd(.7,1.5)}}
  if(D.ngo>0){D.ngo-=dt;const sx=D.tx,sz=D.tz,g=D.go;D.tx=D.x;D.tz=D.z;D.go=null;cu(dt,t);if(!D.dn){D.tx=sx;D.tz=sz;D.go=g}else D.ngo=0;D.mv=0;return}
- D.chay=D.trail?D.fast:D.mv?D.chay?d>200:d>520:d>520;const h=200,ve=b&&KD[b]&&!XG.hong&&KVS[T.di]&&kvCo(b,T.di+'0')?kvSai(b,T.di):0,be=ve&&b!='h00',k=D.chay?be?.86:1.25:ve?ve*h*T.nh*(be?1.22:.9)/290:.62*(T.toc||1);cu(dt,t);if(!D.on||!D.mv)return;const dx=D.x-x0,dz=(D.z-z0);const speed24=D.trail?(D.fast?1.65:.83):k;const step=D.dn?speed24:Math.min(speed24,d/Math.max(.00001,Math.hypot(dx,dz*DZ)));D.x=cl(x0+dx*step,NHX[0],NHX[1]);D.z=cl(z0+dz*step,0,1);const di=Math.hypot(D.x-x0,(D.z-z0)*DZ),sai=be?ve*h*(D.chay?1.28:1):!D.chay&&ve?ve*h:(D.chay?1.30:.60)*h*(.55+.45*T.bu);D.wk=w0+di/sai*6.2832;C9SAI=sai/h;D.mv=D.chay?1:2}}
+ D.chay=D.trail?D.fast:D.mv?D.chay?d>200:d>520:d>520;const h=200,ve=b&&KD[b]&&!XG.hong&&KVS[T.di]&&kvCo(b,T.di+'0')?kvSai(b,T.di):0,be=ve&&b!='h00',k=D.chay?be?.86:1.25:ve?ve*h*T.nh*(be?1.22:.9)/290:.62*(T.toc||1);cu(dt,t);if(!D.on||!D.mv){D.pace25=0;return}const dx=D.x-x0,dz=(D.z-z0);const goal25=D.trail?(D.fast?1.65:.83):k;D.pace25=(D.pace25||0)+(goal25-(D.pace25||0))*(1-Math.exp(-dt*12));const speed24=D.pace25;const step=D.dn?speed24:Math.min(speed24,d/Math.max(.00001,Math.hypot(dx,dz*DZ)));D.x=cl(x0+dx*step,NHX[0],NHX[1]);D.z=cl(z0+dz*step,0,1);const di=Math.hypot(D.x-x0,(D.z-z0)*DZ),sai=be?ve*h*(D.chay?1.28:1):!D.chay&&ve?ve*h:(D.chay?1.30:.60)*h*(.55+.45*T.bu);D.wk=w0+di/sai*6.2832;C9SAI=sai/h;D.mv=D.chay?1:2}}
 </script>
 <script>
 /* ===== TÓC ÁO CÓ VẬT LÝ: từng khung phim được vẽ lại qua một lớp uốn. Lõi thân người (đầu, ngực, hông, chân, tay cầm kiếm, lưỡi kiếm) đứng yên tuyệt đối;
@@ -8163,7 +8163,7 @@ function route24(i){
  DAO.trail=roads24[i];daoMo();
  if(!DAO.on){DAO.trail=null;return}
  const d=DAO;d.x=d.tx=240;d.z=d.tz=.5;d.go=null;d.dn=0;d.elapsed=0;d.stage24=0;d.energy=100;d.fast=false;d.nk=null;
- d.P=d.trail[3].map(([x,z],j)=>({x,z:wz(z),t:'seal',n:'Ấn '+(j+1),im:d.trail[2],h:88,j}));
+ d.P=d.trail[3].map(([x,z],j)=>({x,z:wz(z),t:'seal',n:j===1?'Quái giữ ấn':j===d.trail[3].length-1?'Thủ lĩnh':'Ấn '+(j+1),im:d.trail[2],h:88,j}));
  NHA.cx=d.x;NHA.cz=zw(d.z);daoUi()
 }
 function run24(){
@@ -8171,6 +8171,19 @@ function run24(){
  DAO.fast=!DAO.fast;DAO.ngo=0
 }
 addEventListener('keydown',e=>{if(MODE==='dao'&&e.key==='Shift'&&!e.repeat&&$('ask').hidden)run24()});
+function gate25(d,p){
+ const road=d.trail,i=roads24.indexOf(road),boss=p.j===d.P.length-1,k=[1,5,6][i],area=[1,7,6][i],level=Math.max(0,idx()-2+i);
+ const count=boss?1:i+1,group=Array.from({length:count},()=>mob(k,level,boss?'b':'m',{hp:[.56,.36,.28][i],atk:[.74,.54,.49][i]}));
+ const name=boss?YT[k].b:YT[k].n;
+ d.on=0;d.trail=null;d.fast=false;d.dn=0;d.mv=0;d.go=null;d.tx=d.x;d.tz=d.z;held23.clear();$('dao').hidden=true;
+ const o={gate25:true,fin(win){
+ if(AR.o!==o)return;
+ const seconds=AR.t;quitFight();
+ if(!win){ask('<h3>Thử thách gián đoạn</h3><p>Hồi phục rồi trở lại Tam cảnh từ gian chính.</p><button data-a="no">Về nhà</button>');return}
+ d.trail=road;d.elapsed+=seconds;p.cleared=true;daoMoLai();tick24(d,0)
+ }};
+ arena({mode:'nhom',loc:area,mp:LMP[area],label:road[0]+' · '+name,o});wave(group)
+}
 function tick24(d,dt){
  if(!d.trail||!$('ask').hidden||d.done24)return;
  d.elapsed+=dt;
@@ -8180,6 +8193,7 @@ function tick24(d,dt){
  if(!p)return;
  let dx=p.x-d.x,dz=(p.z-d.z)*DZ;
  if(Math.hypot(dx,dz)<115){
+ if(!p.cleared&&(p.j===1||p.j===d.P.length-1)){gate25(d,p);return}
  p.x_=1;d.stage24++;beep(520+60*d.stage24,.14,'triangle',.03);
  if(d.stage24===d.P.length){
  d.done24=true;const key=d.trail[1],best=S.records24??={},time=Math.round(d.elapsed*10)/10;
@@ -8202,7 +8216,7 @@ function page21(page,msg=''){
  const f=S.story.f,n=Date.now(),stage=f.xom21|0,berry=S.inv.dau|0,herb=S.inv.thao|0;
  let title='Bếp lửa còn hồng',body=XT[S.xt]?.d||'Gió núi đưa mùi khói bếp vào nhà.',buttons=[];
  const add=(a,t,dis=false)=>buttons.push('<button data-home="'+a+'" '+(dis?'disabled':'')+'>'+t+'</button>');
- if(page==='roads'){title='Tam cảnh · Truy tìm linh ấn';body='Đi qua các ấn theo thứ tự. Giữ hướng bằng WASD hoặc kéo trên mặt đất. Bấm Shift hoặc chạm nút tốc độ để chạy. Lần đầu hoàn thành mỗi cảnh nhận 40 linh thạch.';roads24.forEach(([n,k],i)=>add('road'+i,n+(S.records24?.[k]?' · '+S.records24[k]+'s':'')))}
+ if(page==='roads'){title='Tam cảnh · Truy tìm linh ấn';body='Đi qua các ấn theo thứ tự. Giữ hướng bằng WASD hoặc kéo trên mặt đất. Bấm Shift hoặc chạm nút tốc độ để chạy. Ấn thứ hai có quái canh giữ. Hạ thủ lĩnh ở ấn cuối để về đích. Nhận 40 linh thạch lần đầu mỗi cảnh.';roads24.forEach(([n,k],i)=>add('road'+i,n+(S.records24?.[k]?' · '+S.records24[k]+'s':'')))}
  else if(page==='keys22'){title='Điều khiển · PC & PE';body='<b>Sân nhà</b><br>WASD hoặc phím mũi tên để đi, Enter hoặc Space để tương tác gần. Trên điện thoại, chạm đích đến.<br><b>Trong trận · PC</b><br>WASD hoặc phím mũi tên để đi. Giữ J hoặc Space để đánh. 1 / 2 / 3 dùng chiêu đã mở, 4–8 dùng pháp bảo, Q đổi vũ khí. T đổi mục tiêu trong tầm. X để bỏ khóa hoặc hủy ngắm. Bấm Bố trí để chỉnh nút. Giữ hướng và bấm K hoặc Shift trái để lướt.<br><b>Trong trận · PE</b><br>Kéo cần trái, giữ nút đánh bên phải. Kéo chiêu về hướng địch rồi thả để chọn mục tiêu. Kéo về tâm nút rồi thả để hủy. Đổi chiêu trong 3 giây trên cùng mục tiêu để tăng sát thương tối đa 30%. Chạm biểu tượng chiêu, Lướt hoặc pháp bảo khi hết hồi chiêu.<br><b>Hoang Dã</b><br>Nhấn F hoặc chạm Đỡ đòn ngay trước khi trúng đòn. Phản công trong 3 giây.'}
  else if(page==='town22'){title=['Bình minh','Giữa trưa','Chiều tà','Đêm khuya'][life22().tick%4]+' · Sổ làng';body=town22(add)}
  else if(page==='history22'){title='Ân oán giang hồ';body='Từ 20 thiện cảm, bạn có thể nhận quà khi có hàng. Mỗi người tích tối đa hai món. Từ −30, người trưởng thành có thể bị truy sát.<br>Phù tự dùng một lần ở đòn trực tiếp kế tiếp tại Hoang Dã. Trà hồi 20% khí huyết.<br>Đỡ đòn trong 1,2 giây giảm 75% sát thương một đòn. Đánh trả trong 3 giây gây thêm 80% sát thương. Hồi chiêu 7 giây.<br><br>'+life22().hist.join('<br>');add('town22','Sổ làng')}
